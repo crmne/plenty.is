@@ -4,6 +4,8 @@
     {% assign page_title = page_title | append: " | " | append: site.title %}
   {% endunless %}
   {% assign page_description = page.social_description | default: page.description | default: site.description %}
+  {% assign og_title = page.og_title | default: page_title %}
+  {% assign og_description = page.og_description | default: page_description %}
   {% assign canonical_url = page.url | replace: 'index.html', '' | absolute_url %}
   {% assign favicon_svg_path = '/assets/brand/favicon/favicon.svg' %}
   {% assign default_social_image = '/assets/brand/banners/og-default.png' %}
@@ -40,8 +42,8 @@
 
   <meta property="og:locale" content="{{ site.og_locale | default: 'en_US' }}">
   <meta property="og:type" content="{{ og_type }}">
-  <meta property="og:title" content="{{ page_title }}">
-  <meta property="og:description" content="{{ page_description }}">
+  <meta property="og:title" content="{{ og_title }}">
+  <meta property="og:description" content="{{ og_description }}">
   <meta property="og:url" content="{{ canonical_url }}">
   <meta property="og:site_name" content="{{ site.title }}">
   <meta property="og:image" content="{{ social_image_url }}">
@@ -57,8 +59,8 @@
   {% if site.twitter_site %}
     <meta name="twitter:site" content="{{ site.twitter_site }}">
   {% endif %}
-  <meta name="twitter:title" content="{{ page_title }}">
-  <meta name="twitter:description" content="{{ page_description }}">
+  <meta name="twitter:title" content="{{ og_title }}">
+  <meta name="twitter:description" content="{{ og_description }}">
   <meta name="twitter:image" content="{{ social_image_url }}">
   <meta name="twitter:image:alt" content="{{ social_image_alt }}">
 
@@ -125,12 +127,16 @@
         "name": "What Plenty makes",
         "itemListElement": [
           {% assign listed = 0 %}{% for group in site.project_groups %}{% assign items = site.data.projects | where: "category", group.category %}{% for project in items %}{% assign listed = listed | plus: 1 %}{% unless listed == 1 %},{% endunless %}
+          {% if project.category == "Apps" %}{% assign item_type = "SoftwareApplication" %}{% elsif project.category == "Work with me" %}{% assign item_type = "Service" %}{% else %}{% assign item_type = "SoftwareSourceCode" %}{% endif %}
           {
             "@type": "ListItem",
             "position": {{ listed }},
-            "name": {{ project.name | jsonify }},
-            "url": {{ project.link | jsonify }},
-            "description": {{ project.description | jsonify }}
+            "item": {
+              "@type": {{ item_type | jsonify }},
+              "name": {{ project.name | jsonify }},
+              "url": {{ project.link | jsonify }},
+              "description": {{ project.description | jsonify }}
+            }
           }{% endfor %}{% endfor %}
         ]
       }

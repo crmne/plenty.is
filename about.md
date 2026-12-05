@@ -26,13 +26,13 @@ Plenty is a one-person software company, run by Carmine Paolino. It makes AI pro
 
 ## What Plenty makes
 
-**Apps** for work, music, and health: [Chat with Work](https://chatwithwork.com), AI bots in Europe that work across your team's tools while you decide; [Solco](https://getsolco.com), a DJ library app in private alpha; [Spotifast](https://spotifast.rocks) and [ZapFast](https://zapfast.rocks), native Spotify and WhatsApp clients for Linux, macOS, and Windows; [TonePush](https://tonepush.rocks), guitar tones for your pedal; and [Cluster Headache Tracker](https://clusterheadachetracker.com).
+**Apps** for work, music, and health: [Chat with Work](https://chatwithwork.com), AI bots in Europe that work across your team's tools while you decide; [Solco](https://getsolco.com), a DJ library app in free private beta; [Spotifast](https://spotifast.rocks) and [ZapFast](https://zapfast.rocks), native Spotify and WhatsApp clients for Linux, macOS, and Windows; [TonePush](https://tonepush.rocks), guitar tones for your pedal; and [Cluster Headache Tracker](https://clusterheadachetracker.com).
 
-**Libraries and developer tools**, all open source: [RubyLLM](https://rubyllm.com), a Ruby framework for AI applications; [ArchSpec](https://archspecrb.dev), executable architecture rules for Ruby and Rails; [Schematist](https://github.com/crmne/schematist), [Kamal Backup](https://kamal-backup.dev), [Jekyll VitePress](https://jekyll-vitepress.dev), [hyprmoncfg](https://hyprmoncfg.dev), [native-packages](https://native-packages.dev), [fastframe](https://fastframe.dev), and [Copilot Triage](https://github.com/marketplace/actions/copilot-triage).
+**Libraries and developer tools**, all open source: [RubyLLM](https://rubyllm.com), a Ruby framework for AI applications; [Takt](https://takt.now), the job scheduler for your coding agents; [ArchSpec](https://archspecrb.dev), executable architecture rules for Ruby and Rails; [Schematist](https://github.com/crmne/schematist), [Kamal Backup](https://kamal-backup.dev), [Jekyll VitePress](https://jekyll-vitepress.dev), [hyprmoncfg](https://hyprmoncfg.dev), [native-packages](https://native-packages.dev), [fastframe](https://fastframe.dev), and [Copilot Triage](https://github.com/marketplace/actions/copilot-triage).
 
 **Omarchy plugins** for the Linux desktop, from system monitoring and Todoist to synced lyrics and guitar tabs.
 
-The full list, with screenshots, is on the [home page](/#work).
+The full list, with screenshots, is on the [home page](/#apps).
 
 ## How Plenty works
 
@@ -59,6 +59,6 @@ Carmine Paolino offers [AI and Ruby consulting](https://paolino.me/work-with-me/
 
 ## Contact and press
 
-Write to [hello@plenty.is](mailto:hello@plenty.is). For press, the [brand assets](https://github.com/crmne/plenty.is/tree/main/assets/brand) include the Plenty wordmark in [SVG](/assets/brand/wordmark/plenty-wordmark-light.svg) and [PNG](/assets/brand/wordmark/plenty-wordmark-light-2048.png), and the "p." mark in [SVG](/assets/brand/mark/transparent/plenty-mark-light.svg) and [PNG](/assets/brand/mark/square/plenty-mark-light-1024.png), each also for dark backgrounds.
+Write to [hello@plenty.is](mailto:hello@plenty.is). For press, the [brand assets](https://github.com/crmne/plenty.is/tree/master/assets/brand) include the Plenty wordmark in [SVG](/assets/brand/wordmark/plenty-wordmark-light.svg) and [PNG](/assets/brand/wordmark/plenty-wordmark-light-2048.png), and the "p." mark in [SVG](/assets/brand/mark/transparent/plenty-mark-light.svg) and [PNG](/assets/brand/mark/square/plenty-mark-light-1024.png), each also for dark backgrounds.
 
 PlentyLabs UG (haftungsbeschränkt) & Co. KG, Brunnenstraße 169, 10119 Berlin. See the [imprint](/imprint/).

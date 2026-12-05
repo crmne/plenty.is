@@ -1,82 +1,197 @@
 ---
 layout: default
 ---
-{% assign total = 0 %}
-{% for group in site.project_groups %}{% assign items = site.data.projects | where: "category", group.category %}{% unless group.id == "work-with-plenty" %}{% assign total = total | plus: items.size %}{% endunless %}{% endfor %}
+{% comment %}
+  Home page. Every number on it is read from the product's own site or a
+  public API; the source is named in the comment beside it. Research and
+  sources: research/2026-12-05-seo.md.
+{% endcomment %}
+{% assign apps = site.data.projects | where: "category", "Apps" %}
+{% assign tools = site.data.projects | where: "category", "Libraries & developer tools" %}
+{% assign plugins = site.data.projects | where: "category", "Omarchy plugins" %}
+{% assign omarchy_tools = site.data.projects | where: "category", "Omarchy tools & themes" %}
+{% assign offers = site.data.projects | where: "category", "Work with me" %}
+{% assign rescue = omarchy_tools | where: "name", "Omarchy Rescue" | first %}
+{% assign themes = omarchy_tools | where_exp: "item", "item.name != 'Omarchy Rescue'" %}
+{% assign open_source_count = 0 %}{% for g in site.home_open_source %}{% assign open_source_count = open_source_count | plus: g.projects.size %}{% endfor %}
 
 <section class="intro wrap" aria-labelledby="intro-title">
   <div class="intro__copy">
-    <p class="eyebrow">Software by Carmine Paolino</p>
+    <p class="eyebrow">Software by Carmine Paolino, in Berlin</p>
     <h1 class="intro__title" id="intro-title">
       <span class="intro__line">Good enough isn’t Plenty<span class="dot">.</span></span>
       <span class="intro__line intro__line--quiet">Fast, simple, and right in the&nbsp;details.</span>
     </h1>
     <p class="intro__lede">{{ page.lede }}</p>
+    <p class="intro__actions">
+      <a class="button" href="#apps">See what Plenty makes</a>
+      <a class="textlink" href="mailto:hello@plenty.is">hello@plenty.is</a>
+    </p>
   </div>
-  <nav class="index" aria-label="What Plenty makes">
-    <p class="index__label"><span>Index</span><span>{{ total }} projects</span></p>
+  <nav class="index" aria-label="On this page">
+    <p class="index__label"><span>Index</span><span>{{ site.data.projects.size | minus: offers.size }} projects</span></p>
     <ol class="index__list">
-      {% for group in site.project_groups %}
-        {% assign items = site.data.projects | where: "category", group.category %}
-        <li>
-          <a href="#{{ group.id }}">
-            <span class="index__num">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
-            <span class="index__name">{{ group.title }}</span>
-            <span class="index__count">{{ items.size }}</span>
-          </a>
-        </li>
-      {% endfor %}
+      <li><a href="#apps"><span class="index__num">01</span><span class="index__name">Apps</span><span class="index__count">{{ apps.size }}</span></a></li>
+      <li><a href="#open-source"><span class="index__num">02</span><span class="index__name">Open source</span><span class="index__count">{{ open_source_count }}</span></a></li>
+      <li><a href="#omarchy"><span class="index__num">03</span><span class="index__name">Omarchy plugins and themes</span><span class="index__count">{{ plugins.size | plus: omarchy_tools.size }}</span></a></li>
+      <li><a href="#work-with-plenty"><span class="index__num">04</span><span class="index__name">Work with Plenty</span><span class="index__count">{{ offers.size }}</span></a></li>
     </ol>
   </nav>
 </section>
 
-<div id="work" class="work">
-  {% for group in site.project_groups %}
-    {% assign items = site.data.projects | where: "category", group.category %}
-    {% assign num = forloop.index %}
-    <section class="group wrap" id="{{ group.id }}" aria-labelledby="{{ group.id }}-title">
-      <header class="group__head">
-        <p class="group__num">{% if num < 10 %}0{% endif %}{{ num }}</p>
-        <h2 class="group__title" id="{{ group.id }}-title">{{ group.title }}</h2>
-        <p class="group__intro">{{ group.intro }}</p>
-      </header>
 
-      {% if group.id == "work-with-plenty" %}
-        <ul class="offers" role="list">
-          {% for project in items %}
-            <li class="offer">
-              <h3 class="offer__title"><a class="offer__link" href="{{ project.link }}">{{ project.name }}</a></h3>
-              <p class="offer__text">{{ project.description }}</p>
-              <span class="offer__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </li>
-          {% endfor %}
-        </ul>
-      {% else %}
-        {% assign spotlights = items | where: "spotlight", true %}
-        {% assign rest = items | where_exp: "item", "item.spotlight != true" %}
-        {% assign rem = rest.size | modulo: 3 %}
-        <div class="cards">
-          {% for project in spotlights %}
-            {% if spotlights.size == 2 %}
-              {% include project-card.html project=project wide="half" %}
-            {% else %}
-              {% include project-card.html project=project wide="full" %}
-            {% endif %}
-          {% endfor %}
-          {% for project in rest %}
-            {% if forloop.first and rem == 1 %}
-              {% include project-card.html project=project wide="full" %}
-            {% elsif forloop.first and rem == 2 %}
-              {% include project-card.html project=project wide="two" %}
-            {% else %}
-              {% include project-card.html project=project %}
-            {% endif %}
-          {% endfor %}
-        </div>
-      {% endif %}
-    </section>
-  {% endfor %}
+<section class="problem wrap" aria-labelledby="problem-title">
+  <h2 class="problem__title" id="problem-title">You’ve settled for good enough<span class="dot">.</span></h2>
+  {% comment %}
+    WhatsApp has no Linux app; Spotify's desktop app hosts its UI in CEF
+    (engineering.atspotify.com/2021/4/building-the-future-of-our-desktop-apps);
+    rekordbox 7.2.6 took 3 h 30 min for 493 tracks (getsolco.com).
+  {% endcomment %}
+  <p class="problem__text">On Linux, WhatsApp is a browser tab, and Spotify’s desktop app carries a browser engine. DJ software takes an afternoon to fill a USB stick. AI tooling assumes you write Python. Each Plenty product starts from one of these.</p>
+</section>
+
+<div id="apps" class="scenes">
+  <section class="scene wrap" aria-labelledby="scene-cww">
+    <a class="scene__media" href="https://chatwithwork.com"><img src="{{ '/assets/images/projects/chat-with-work-og-b882da45824e.webp' | relative_url }}" alt="Chat with Work: AI bots that work for you. A bot waits for approval to send a reply" width="1200" height="630" loading="lazy" decoding="async"></a>
+    <div class="scene__copy">
+      <p class="scene__name">Chat with Work</p>
+      <h2 class="scene__title" id="scene-cww">AI bots that work. You just decide.</h2>
+      <p>Bots start on an event or a time, work across your tools, and bring what needs you to one Decisions dashboard. Servers in Nuremberg, models in the EU, on every plan.</p>
+      {% comment %} chatwithwork.com, 2026-12-05 {% endcomment %}
+      <p class="scene__num"><strong>1,921</strong> integrations</p>
+      <a class="textlink" href="https://chatwithwork.com">chatwithwork.com</a>
+    </div>
+  </section>
+
+  <section class="scene scene--flip wrap" aria-labelledby="scene-solco">
+    {% comment %} getsolco.com's og:image, og.png?v=10. {% endcomment %}
+    <a class="scene__media" href="https://getsolco.com"><img src="{{ '/assets/images/projects/solco-og-v10.webp' | relative_url }}" alt="Solco, DJ library app, private beta. Stop preparing your tracks. Download them, drop them in Solco, find them on stage. A track's waveform and beatgrid." width="1200" height="630" loading="lazy" decoding="async"></a>
+    <div class="scene__copy">
+      <p class="scene__name">Solco, the DJ library app</p>
+      <h2 class="scene__title" id="scene-solco">Your USB in 12 minutes. rekordbox took 3½ hours.</h2>
+      <p>Solco grids, keys, sorts and tags every download, then writes the USB your CDJs read. Your music is analysed on your computer and never uploaded. Free private beta for Mac, Windows and Linux.</p>
+      {% comment %} getsolco.com, 2026-12-05 {% endcomment %}
+      <p class="scene__note">493 analysed tracks to the same 250 GB SanDisk stick from a Mac mini M4, rekordbox 7.2.6, median of three runs. Solco: 12 min 18 s.</p>
+      <a class="textlink" href="https://getsolco.com">getsolco.com</a>
+    </div>
+  </section>
+
+  <section class="scene scene--pair wrap" aria-labelledby="scene-native">
+    <div class="scene__copy">
+      <p class="scene__name">Spotifast and ZapFast</p>
+      <h2 class="scene__title" id="scene-native">Spotify and WhatsApp, native and fast.</h2>
+      <p>Both are written in Rust on <a href="https://fastframe.dev">fastframe</a>, with no browser engine inside, for Linux, macOS and Windows. Free and open source.</p>
+    </div>
+    <div class="pair">
+      {% comment %} spotifast.rocks and zapfast.rocks, 2026-12-05 {% endcomment %}
+      <a class="pair__item" href="https://spotifast.rocks">
+        <img src="{{ '/assets/images/projects/spotifast-og-1692af41.webp' | relative_url }}" alt="Spotifast: Spotify, native and fast. A desktop app with an equalizer, Winamp skins and MilkDrop, above its library" width="1200" height="630" loading="lazy" decoding="async">
+        <h3>Spotifast, a native Spotify client</h3>
+        <p>Opens in well under a second and typically uses <strong>100 to 250 MB</strong> of memory.</p>
+      </a>
+      <a class="pair__item" href="https://zapfast.rocks">
+        <img src="{{ '/assets/images/projects/zapfast-og-b79ad60.webp' | relative_url }}" alt="ZapFast: WhatsApp, native and fast. A desktop app with no browser inside, above its chat list" width="1200" height="630" loading="lazy" decoding="async">
+        <h3>ZapFast, a native WhatsApp client</h3>
+        <p>Opens in under a second in about <strong>200 MB</strong> of RAM.</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="scene scene--flip wrap" aria-labelledby="scene-rubyllm">
+    <div class="scene__media scene__media--code">
+      <div class="code">
+        <div class="code__bar"><span>Terminal</span><button type="button" class="code__copy" data-copy="bundle add ruby_llm">Copy</button></div>
+        <pre><code>bundle add ruby_llm</code></pre>
+      </div>
+      <div class="code">
+        <div class="code__bar"><span>Ruby, from the README</span></div>
+        {% comment %} github.com/crmne/ruby_llm README, lines 15 to 17 and 65 {% endcomment %}
+        <pre><code>chat = RubyLLM.chat
+chat.ask "What's the best way to learn Ruby?"
+chat.ask "Summarize this document", with: "contract.pdf"</code></pre>
+      </div>
+    </div>
+    <div class="scene__copy">
+      <p class="scene__name">RubyLLM</p>
+      <h2 class="scene__title" id="scene-rubyllm">Build AI features without leaving Ruby.</h2>
+      <p><a href="https://rubyllm.com">RubyLLM</a> is the Ruby AI framework: models, tools, agents and Rails conventions behind one API, across 23 providers.</p>
+      {% comment %} rubygems.org API: 17,166,825 downloads on 2026-12-05 {% endcomment %}
+      <p class="scene__num"><strong>17 million</strong> downloads on RubyGems</p>
+      <a class="textlink" href="https://rubyllm.com">rubyllm.com</a>
+    </div>
+  </section>
+
+  {% comment %} takt.now and github.com/crmne/takt (v0.1.0, released 2026-12-05). {% endcomment %}
+  <section class="scene scene--tool wrap" aria-labelledby="scene-takt">
+    <a class="scene__logo" href="https://takt.now" aria-hidden="true" tabindex="-1"><picture>
+      <source srcset="{{ '/assets/images/projects/takt-dark.svg' | relative_url }}" media="(prefers-color-scheme: dark)">
+      <img src="{{ '/assets/images/projects/takt.svg' | relative_url }}" alt="" width="96" height="96">
+    </picture></a>
+    <div class="scene__copy">
+      <p class="scene__name">Takt 0.1.0</p>
+      <h2 class="scene__title" id="scene-takt">Your agents’ builds, on every computer you own.</h2>
+      <p><a href="https://takt.now">Takt</a> is the job scheduler for your coding agents. It runs the builds and tests Claude Code and Codex start on whichever of your machines has room, so the one you’re using stays fast. Free and open source.</p>
+      <a class="textlink" href="https://takt.now">takt.now</a>
+    </div>
+  </section>
+
+  <section class="more wrap" aria-labelledby="more-title">
+    <h2 class="more__title" id="more-title">Also from Plenty</h2>
+    <ul class="offers" role="list">
+      {% for name in site.home_more_apps %}{% assign p = apps | where: "name", name | first %}
+      <li class="offer">
+        <h3 class="offer__title"><a class="offer__link" href="{{ p.link }}">{{ p.name }}</a></h3>
+        <p class="offer__text">{{ p.home_line }}</p>
+        <span class="offer__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
 </div>
+
+<section class="group wrap" id="open-source" aria-labelledby="open-source-title">
+  <header class="group__head">
+    <p class="group__num">02</p>
+    <h2 class="group__title" id="open-source-title">Open source for the work around your app</h2>
+    <p class="group__intro">Free to use, documented and maintained. Each project’s own site has the details.</p>
+  </header>
+  <dl class="kit">
+    {% for g in site.home_open_source %}
+    <div class="kit__group">
+      <dt>{{ g.title }}</dt>
+      {% for name in g.projects %}{% assign p = tools | where: "name", name | first %}
+      <dd><a href="{{ p.link }}">{{ p.name }}</a> <span>{{ p.home_line }}</span></dd>
+      {% endfor %}
+    </div>
+    {% endfor %}
+  </dl>
+</section>
+
+<section class="group wrap" id="omarchy" aria-labelledby="omarchy-title">
+  <header class="group__head">
+    <p class="group__num">03</p>
+    <h2 class="group__title" id="omarchy-title">Plugins and themes for Omarchy</h2>
+    <p class="group__intro">{{ plugins.size }} plugins for the Omarchy bar, from system stats and Todoist to synced lyrics and guitar tabs. A rescue USB for a machine that won’t boot. Light and dark themes from Plenty, RubyLLM, Chat with Work and Solco.</p>
+  </header>
+  <div class="cards">
+    {% for project in plugins %}
+      {% include project-card.html project=project %}
+    {% endfor %}
+    {% include project-card.html project=rescue %}
+    <article class="card card--themes">
+      <div class="card__media themes" aria-hidden="true">
+        {% for t in themes %}<img src="{{ t.image.path | relative_url }}" alt="" width="{{ t.image.width }}" height="{{ t.image.height }}" loading="lazy" decoding="async">{% endfor %}
+      </div>
+      <div class="card__body">
+        <h3 class="card__title">{{ themes.size }} Omarchy themes</h3>
+        <p class="card__text">Light and dark: Plenty in paper, ink and vermilion; RubyLLM in ruby red; Chat with Work in violet; Solco with its blue-to-orange glow. Each with wallpapers and a boot unlock logo.</p>
+        <ul class="themes__links" role="list">
+          {% for t in themes %}<li><a href="{{ t.link }}">{{ t.name }}</a></li>{% endfor %}
+        </ul>
+      </div>
+    </article>
+  </div>
+</section>
 
 <section class="about-strip wrap" aria-labelledby="about-title">
   <img class="about-strip__photo" src="{{ '/assets/images/brand/carmine-paolino.webp' | relative_url }}" alt="Carmine Paolino, smiling, on a bridge in Berlin" width="640" height="640" loading="lazy" decoding="async">
@@ -88,8 +203,39 @@ layout: default
   </div>
 </section>
 
+<section class="group wrap" id="work-with-plenty" aria-labelledby="work-with-plenty-title">
+  <header class="group__head">
+    <p class="group__num">04</p>
+    <h2 class="group__title" id="work-with-plenty-title">Work with the person who built RubyLLM</h2>
+    <p class="group__intro">Carmine Paolino’s time, for founders and teams building with AI and Ruby.</p>
+  </header>
+  <ul class="offers" role="list">
+    {% for project in offers %}
+      <li class="offer">
+        <h3 class="offer__title"><a class="offer__link" href="{{ project.link }}">{{ project.name }}</a></h3>
+        <p class="offer__text">{{ project.description }}</p>
+        <span class="offer__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </li>
+    {% endfor %}
+  </ul>
+</section>
+
 <section class="contact wrap" aria-labelledby="contact-title">
   <h2 class="contact__title" id="contact-title">Say hello</h2>
   <a class="contact__mail" href="mailto:hello@plenty.is">hello@plenty.is</a>
   <p class="contact__note">For clients, press, and anyone using something Plenty makes.</p>
 </section>
+
+<script>
+  for (const button of document.querySelectorAll(".code__copy")) {
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy);
+        button.textContent = "Copied";
+      } catch {
+        button.textContent = "Select and copy";
+      }
+      setTimeout(() => { button.textContent = "Copy"; }, 2000);
+    });
+  }
+</script>

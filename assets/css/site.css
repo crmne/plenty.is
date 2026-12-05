@@ -1054,3 +1054,459 @@ a {
     transform: none;
   }
 }
+
+/* Home: actions, product strip, problem, scenes, open source, themes. */
+
+.intro__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+  margin: 2rem 0 0;
+  animation: rise 0.9s var(--ease) 0.3s both;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.8rem 1.3rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.25s, color 0.25s;
+}
+
+.button:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.strip {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 clamp(2.5rem, 6vw, 4.5rem);
+  display: grid;
+  gap: clamp(0.75rem, 1.5vw, 1.25rem);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 64rem) {
+  .strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.strip a {
+  display: block;
+  text-decoration: none;
+  color: var(--ink-quiet);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.strip img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1200 / 630;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--tile);
+  margin-bottom: 0.5rem;
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+
+.strip a:hover img {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+
+.strip a:hover {
+  color: var(--accent);
+}
+
+.problem,
+.scene,
+.more {
+  background: linear-gradient(var(--line), var(--line)) center top / calc(100% - 2 * var(--gutter)) 1px no-repeat;
+}
+
+.problem {
+  padding-block: clamp(3rem, 7vw, 5.5rem);
+  display: grid;
+  gap: 1.25rem 3rem;
+}
+
+@media (min-width: 64rem) {
+  .problem {
+    grid-template-columns: 18.5rem minmax(0, 1fr);
+  }
+}
+
+.problem__title,
+.scene__title,
+.more__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.problem__title {
+  font-size: clamp(1.45rem, 2.3vw, 1.8rem);
+}
+
+.problem__text {
+  margin: 0;
+  max-width: 42rem;
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  line-height: 1.45;
+}
+
+.scene {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center;
+  padding-block: clamp(3rem, 7vw, 5.5rem);
+}
+
+@media (min-width: 56rem) {
+  .scene {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+
+  .scene--flip .scene__media {
+    order: 2;
+  }
+
+  .scene--pair {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  }
+}
+
+.scene__media {
+  display: block;
+  min-width: 0;
+}
+
+.scene__media img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--tile);
+}
+
+a.scene__media img {
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+
+a.scene__media:hover img {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+
+.scene__copy {
+  min-width: 0;
+}
+
+.scene__name {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--accent);
+}
+
+.scene__title {
+  font-size: clamp(1.6rem, 3.2vw, 2.5rem);
+  margin-bottom: 1rem;
+}
+
+.scene__copy p {
+  margin: 0 0 1rem;
+  max-width: 34rem;
+}
+
+.scene__copy a:not(.textlink) {
+  text-decoration-color: color-mix(in srgb, var(--accent) 70%, transparent);
+  text-underline-offset: 0.18em;
+}
+
+.scene__num {
+  font-size: 1.05rem;
+  color: var(--ink-quiet);
+}
+
+.scene__num strong {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.scene__note {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ink-quiet);
+}
+
+.pair {
+  display: grid;
+  gap: clamp(1rem, 2vw, 1.5rem);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 40rem) {
+  .pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.pair__item {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+
+.pair__item:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+
+.pair__item img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1200 / 630;
+  object-fit: cover;
+  object-position: center top;
+  border-bottom: 1px solid var(--line);
+}
+
+.pair__item h3 {
+  margin: 1.1rem 1.25rem 0.4rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  line-height: 1.25;
+}
+
+.pair__item p {
+  margin: 0 1.25rem 1.25rem;
+  color: var(--ink-quiet);
+  font-size: 0.97rem;
+}
+
+.pair__item p strong {
+  color: var(--ink);
+}
+
+.scene__media--code {
+  display: grid;
+  gap: 1rem;
+}
+
+.code {
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.code__bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.55rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-quiet);
+}
+
+.code__copy {
+  font: inherit;
+  color: var(--ink);
+  background: var(--tile);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  min-height: 2rem;
+  cursor: pointer;
+}
+
+.code__copy:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.code pre {
+  margin: 0;
+  padding: 1rem 1.1rem;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.more {
+  display: grid;
+  gap: 1.5rem 3rem;
+  padding-block: clamp(3rem, 7vw, 5rem);
+}
+
+@media (min-width: 64rem) {
+  .more {
+    grid-template-columns: 18.5rem minmax(0, 1fr);
+  }
+}
+
+.more__title {
+  font-size: clamp(1.45rem, 2.3vw, 1.8rem);
+}
+
+.kit {
+  margin: 0;
+  display: grid;
+  gap: 0 clamp(1.5rem, 3vw, 2.5rem);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 48rem) {
+  .kit {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.kit__group {
+  padding: 1.25rem 0 1.5rem;
+  border-top: 2px solid var(--ink);
+}
+
+.kit dt {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.08rem;
+}
+
+.kit dd {
+  margin: 0;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-quiet);
+}
+
+.kit dd a {
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  margin-right: 0.35rem;
+}
+
+.kit dd a:hover {
+  color: var(--accent);
+}
+
+.themes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+
+.themes img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.themes__links {
+  list-style: none;
+  margin: auto 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.themes__links a {
+  color: var(--ink-quiet);
+  text-decoration: none;
+}
+
+.themes__links a:hover {
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .strip a:hover img,
+  a.scene__media:hover img,
+  .pair__item:hover {
+    transform: none;
+  }
+}
+
+/* Home: Takt, a developer tool shown by its mark. */
+
+.scene--tool {
+  align-items: center;
+}
+
+@media (min-width: 56rem) {
+  .scene--tool {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  }
+}
+
+.scene__logo {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.scene__logo img {
+  width: clamp(4rem, 9vw, 6.5rem);
+  height: auto;
+}
+
+/* Home: on phones the Omarchy cards scroll sideways instead of stacking. */
+
+@media (max-width: 39.99rem) {
+  #omarchy .cards {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 82%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 0.75rem;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    scroll-padding-inline: var(--gutter);
+  }
+
+  #omarchy .card {
+    scroll-snap-align: start;
+  }
+
+  #omarchy .card:hover {
+    transform: none;
+  }
+}

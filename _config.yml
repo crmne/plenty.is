@@ -75,7 +75,7 @@ ai_visible_content:
       - heading: "Apps"
         content: |
           - Chat with Work: https://chatwithwork.com
-          - Solco (private alpha): https://getsolco.com
+          - Solco (free private beta): https://getsolco.com
           - Spotifast: https://spotifast.rocks
           - ZapFast: https://zapfast.rocks
           - TonePush: https://tonepush.rocks
@@ -83,6 +83,7 @@ ai_visible_content:
       - heading: "Libraries and developer tools"
         content: |
           - RubyLLM: https://rubyllm.com
+          - Takt: https://takt.now
           - MXC for Ruby: https://crmne.github.io/mxc/
           - devhost: https://github.com/crmne/devhost
           - ArchSpec: https://archspecrb.dev
@@ -199,8 +200,22 @@ exclude:
   - README.md
   - assets/images/projects/README.md
 
-# Sections of the home page, in order. Each shows the projects in
-# _data/projects.yml whose `category` matches `category`.
+# The home page (_layouts/home.html). Names refer to _data/projects.yml.
+home_more_apps: [TonePush, Cluster Headache Tracker]
+home_open_source:
+  - title: Build AI in Ruby
+    projects: [RubyLLM, Schematist, MXC for Ruby]
+  - title: Keep a Rails app in shape
+    projects: [ArchSpec, Kamal Backup, devhost]
+  - title: Ship a desktop app
+    projects: [fastframe, native-packages]
+  - title: Run a project on GitHub
+    projects: [Copilot Triage, Jekyll VitePress]
+  - title: Set up a Linux desktop
+    projects: [hyprmoncfg]
+
+# Project groups, in order. The home page's structured data lists the
+# projects in _data/projects.yml whose `category` matches `category`.
 project_groups:
   - category: Apps
     id: apps
