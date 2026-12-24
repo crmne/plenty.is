@@ -464,8 +464,8 @@ a {
 
 .card__media {
   --media-bg: var(--tile);
-  /* Keep a consistent frame for screenshots, share images, and logos. */
-  aspect-ratio: 16 / 9;
+  /* The shape of a share image (1200x630), so none of them is cropped. */
+  aspect-ratio: 40 / 21;
   background: var(--media-bg);
   border-bottom: 1px solid var(--line);
   overflow: hidden;
@@ -1378,46 +1378,42 @@ a.scene__media:hover img {
 }
 
 .kit {
-  margin: 0;
   display: grid;
-  gap: 0 clamp(1.5rem, 3vw, 2.5rem);
+  gap: clamp(2rem, 4vw, 3rem);
+}
+
+.kit__group {
+  padding-top: 1.25rem;
+  border-top: 2px solid var(--ink);
+}
+
+.kit__title {
+  margin: 0 0 1.1rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+.kit__cards {
+  display: grid;
+  gap: clamp(1rem, 2vw, 1.5rem);
   grid-template-columns: minmax(0, 1fr);
 }
 
-@media (min-width: 48rem) {
-  .kit {
+.kit__cards .card {
+  grid-column: auto;
+}
+
+@media (min-width: 40rem) {
+  .kit__cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-.kit__group {
-  padding: 1.25rem 0 1.5rem;
-  border-top: 2px solid var(--ink);
-}
-
-.kit dt {
-  margin: 0 0 0.75rem;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 1.08rem;
-}
-
-.kit dd {
-  margin: 0;
-  padding: 0.45rem 0;
-  border-bottom: 1px solid var(--line);
-  color: var(--ink-quiet);
-}
-
-.kit dd a {
-  font-weight: 600;
-  color: var(--ink);
-  text-decoration: none;
-  margin-right: 0.35rem;
-}
-
-.kit dd a:hover {
-  color: var(--accent);
+@media (min-width: 64rem) {
+  .kit__cards--three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 .themes {
@@ -1458,32 +1454,6 @@ a.scene__media:hover img {
   .pair__item:hover {
     transform: none;
   }
-}
-
-/* Home: Takt, a developer tool shown by its mark. */
-
-.scene--tool {
-  align-items: center;
-}
-
-@media (min-width: 56rem) {
-  .scene--tool {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
-  }
-}
-
-.scene__logo {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 16 / 9;
-  background: var(--paper-raised);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-}
-
-.scene__logo img {
-  width: clamp(4rem, 9vw, 6.5rem);
-  height: auto;
 }
 
 /* Home: on phones the Omarchy cards scroll sideways instead of stacking. */

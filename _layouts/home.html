@@ -12,7 +12,8 @@ layout: default
 {% assign omarchy_tools = site.data.projects | where: "category", "Omarchy tools & themes" %}
 {% assign offers = site.data.projects | where: "category", "Work with me" %}
 {% assign rescue = omarchy_tools | where: "name", "Omarchy Rescue" | first %}
-{% assign themes = omarchy_tools | where_exp: "item", "item.name != 'Omarchy Rescue'" %}
+{% assign themes = omarchy_tools | where_exp: "item", "item.link contains '-theme'" %}
+{% assign omafish = omarchy_tools | where: "name", "OMAfish" | first %}
 {% assign open_source_count = 0 %}{% for g in site.home_open_source %}{% assign open_source_count = open_source_count | plus: g.projects.size %}{% endfor %}
 
 <section class="intro wrap" aria-labelledby="intro-title">
@@ -57,8 +58,8 @@ layout: default
       <p class="scene__name">Chat with Work</p>
       <h2 class="scene__title" id="scene-cww">AI bots that work. You just decide.</h2>
       <p>Bots start on an event or a time, work across your tools, and bring what needs you to one Decisions dashboard. Servers in Nuremberg, models in the EU, on every plan.</p>
-      {% comment %} chatwithwork.com, 2026-12-05 {% endcomment %}
-      <p class="scene__num"><strong>1,921</strong> integrations</p>
+      {% comment %} chatwithwork.com, 2026-12-24: 1,915 {% endcomment %}
+      <p class="scene__num"><strong>1,900+</strong> integrations</p>
       <a class="textlink" href="https://chatwithwork.com">chatwithwork.com</a>
     </div>
   </section>
@@ -121,14 +122,11 @@ chat.ask "Summarize this document", with: "contract.pdf"</code></pre>
     </div>
   </section>
 
-  {% comment %} takt.now and github.com/crmne/takt (v0.1.0, released 2026-12-05). {% endcomment %}
-  <section class="scene scene--tool wrap" aria-labelledby="scene-takt">
-    <a class="scene__logo" href="https://takt.now" aria-hidden="true" tabindex="-1"><picture>
-      <source srcset="{{ '/assets/images/projects/takt-dark.svg' | relative_url }}" media="(prefers-color-scheme: dark)">
-      <img src="{{ '/assets/images/projects/takt.svg' | relative_url }}" alt="" width="96" height="96">
-    </picture></a>
+  <section class="scene wrap" aria-labelledby="scene-takt">
+    {% assign takt = tools | where: "name", "Takt" | first %}
+    <a class="scene__media" href="https://takt.now"><img src="{{ takt.image.path | relative_url }}" alt="{{ takt.image.alt | escape }}" width="{{ takt.image.width }}" height="{{ takt.image.height }}" loading="lazy" decoding="async"></a>
     <div class="scene__copy">
-      <p class="scene__name">Takt 0.1.0</p>
+      <p class="scene__name">Takt</p>
       <h2 class="scene__title" id="scene-takt">Your agents’ builds, on every computer you own.</h2>
       <p><a href="https://takt.now">Takt</a> is the job scheduler for your coding agents. It runs the builds and tests Claude Code and Codex start on whichever of your machines has room, so the one you’re using stays fast. Free and open source.</p>
       <a class="textlink" href="https://takt.now">takt.now</a>
@@ -137,15 +135,11 @@ chat.ask "Summarize this document", with: "contract.pdf"</code></pre>
 
   <section class="more wrap" aria-labelledby="more-title">
     <h2 class="more__title" id="more-title">Also from Plenty</h2>
-    <ul class="offers" role="list">
+    <div class="kit__cards">
       {% for name in site.home_more_apps %}{% assign p = apps | where: "name", name | first %}
-      <li class="offer">
-        <h3 class="offer__title"><a class="offer__link" href="{{ p.link }}">{{ p.name }}</a></h3>
-        <p class="offer__text">{{ p.home_line }}</p>
-        <span class="offer__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      </li>
+        {% include project-card.html project=p %}
       {% endfor %}
-    </ul>
+    </div>
   </section>
 </div>
 
@@ -155,29 +149,32 @@ chat.ask "Summarize this document", with: "contract.pdf"</code></pre>
     <h2 class="group__title" id="open-source-title">Open source for the work around your app</h2>
     <p class="group__intro">Free to use, documented and maintained. Each project’s own site has the details.</p>
   </header>
-  <dl class="kit">
+  <div class="kit">
     {% for g in site.home_open_source %}
     <div class="kit__group">
-      <dt>{{ g.title }}</dt>
-      {% for name in g.projects %}{% assign p = tools | where: "name", name | first %}
-      <dd><a href="{{ p.link }}">{{ p.name }}</a> <span>{{ p.home_line }}</span></dd>
-      {% endfor %}
+      <h3 class="kit__title">{{ g.title }}</h3>
+      <div class="kit__cards{% if g.projects.size == 3 %} kit__cards--three{% endif %}">
+        {% for name in g.projects %}{% assign p = tools | where: "name", name | first %}
+          {% include project-card.html project=p heading="h4" %}
+        {% endfor %}
+      </div>
     </div>
     {% endfor %}
-  </dl>
+  </div>
 </section>
 
 <section class="group wrap" id="omarchy" aria-labelledby="omarchy-title">
   <header class="group__head">
     <p class="group__num">03</p>
     <h2 class="group__title" id="omarchy-title">Plugins and themes for Omarchy</h2>
-    <p class="group__intro">{{ plugins.size }} plugins for the Omarchy bar, from system stats and Todoist to synced lyrics and guitar tabs. A rescue USB for a machine that won’t boot. Light and dark themes from Plenty, RubyLLM, Chat with Work and Solco.</p>
+    <p class="group__intro">{{ plugins.size }} plugins for the Omarchy bar, from system stats and Todoist to synced lyrics and guitar tabs. A rescue USB for a machine that won’t boot, and Omarchy’s shell for fish. Light and dark themes from Plenty, RubyLLM, Chat with Work and Solco.</p>
   </header>
   <div class="cards">
     {% for project in plugins %}
       {% include project-card.html project=project %}
     {% endfor %}
     {% include project-card.html project=rescue %}
+    {% include project-card.html project=omafish %}
     <article class="card card--themes">
       <div class="card__media themes" aria-hidden="true">
         {% for t in themes %}<img src="{{ t.image.path | relative_url }}" alt="" width="{{ t.image.width }}" height="{{ t.image.height }}" loading="lazy" decoding="async">{% endfor %}
